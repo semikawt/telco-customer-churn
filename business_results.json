@@ -1,0 +1,137 @@
+{
+  "assumptions": {
+    "retention_horizon_months": 12,
+    "retention_cost_months": 1.0,
+    "retention_effectiveness": 0.3,
+    "note": "MonthlyCharges 为真实字段；其余为标注的业务假设，用于演示决策框架"
+  },
+  "optimal_threshold": 0.2778,
+  "scenarios": {
+    "do_nothing": {
+      "targeted": 0,
+      "spend": 0.0,
+      "actual_churn_targeted": 0,
+      "saved_expected": 0.0,
+      "saved_value": 0.0,
+      "net": 0.0,
+      "roi": 0.0
+    },
+    "naive_p05": {
+      "targeted": 290,
+      "spend": 22713.5,
+      "actual_churn_targeted": 190,
+      "saved_expected": 57.0,
+      "saved_value": 53543.5,
+      "net": 30830.0,
+      "roi": 1.357
+    },
+    "cost_sensitive": {
+      "targeted": 563,
+      "spend": 41990.4,
+      "actual_churn_targeted": 289,
+      "saved_expected": 86.7,
+      "saved_value": 77485.9,
+      "net": 35495.5,
+      "roi": 0.845
+    }
+  },
+  "sensitivity": [
+    {
+      "cost_months": 0.5,
+      "eff": 0.2,
+      "threshold": 0.2083,
+      "targeted": 658,
+      "net": 36183.8,
+      "roi": 0.742
+    },
+    {
+      "cost_months": 0.5,
+      "eff": 0.3,
+      "threshold": 0.1389,
+      "targeted": 781,
+      "net": 33372.8,
+      "roi": 0.583
+    },
+    {
+      "cost_months": 0.5,
+      "eff": 0.4,
+      "threshold": 0.1042,
+      "targeted": 865,
+      "net": 31099.3,
+      "roi": 0.495
+    },
+    {
+      "cost_months": 1.0,
+      "eff": 0.2,
+      "threshold": 0.4167,
+      "targeted": 383,
+      "net": 35070.5,
+      "roi": 1.195
+    },
+    {
+      "cost_months": 1.0,
+      "eff": 0.3,
+      "threshold": 0.2778,
+      "targeted": 563,
+      "net": 35495.5,
+      "roi": 0.845
+    },
+    {
+      "cost_months": 1.0,
+      "eff": 0.4,
+      "threshold": 0.2083,
+      "targeted": 658,
+      "net": 36183.8,
+      "roi": 0.742
+    },
+    {
+      "cost_months": 2.0,
+      "eff": 0.2,
+      "threshold": 0.8333,
+      "targeted": 37,
+      "net": 5973.8,
+      "roi": 1.953
+    },
+    {
+      "cost_months": 2.0,
+      "eff": 0.3,
+      "threshold": 0.5556,
+      "targeted": 227,
+      "net": 27082.4,
+      "roi": 1.518
+    },
+    {
+      "cost_months": 2.0,
+      "eff": 0.4,
+      "threshold": 0.4167,
+      "targeted": 383,
+      "net": 35070.5,
+      "roi": 1.195
+    },
+    {
+      "cost_months": 3.0,
+      "eff": 0.2,
+      "threshold": 1.25,
+      "targeted": 0,
+      "net": 0.0,
+      "roi": 0.0
+    },
+    {
+      "cost_months": 3.0,
+      "eff": 0.3,
+      "threshold": 0.8333,
+      "targeted": 37,
+      "net": 5973.8,
+      "roi": 1.953
+    },
+    {
+      "cost_months": 3.0,
+      "eff": 0.4,
+      "threshold": 0.625,
+      "targeted": 159,
+      "net": 20516.9,
+      "roi": 1.641
+    }
+  ],
+  "takeaway": "在\"挽留成本低、有效期长\"假设下，最优干预阈值约 0.28（远低于 0.5），成本敏感策略比朴素 0.5 多保留价值但 ROI 略低——体现\"总价值最大化 vs 效率最大化\"的取舍。"
+}

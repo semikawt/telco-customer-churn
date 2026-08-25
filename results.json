@@ -1,0 +1,45 @@
+{
+  "dataset": "IBM Telco Customer Churn (真实公开数据集)",
+  "n_samples": 7043,
+  "churn_rate": 0.2654,
+  "n_features": 30,
+  "test_size": 0.2,
+  "models": {
+    "LogisticRegression": {
+      "accuracy": 0.7388,
+      "f1": 0.6143,
+      "auc": 0.8417
+    },
+    "RandomForest": {
+      "accuracy": 0.7743,
+      "f1": 0.6064,
+      "auc": 0.8276
+    },
+    "GradientBoosting": {
+      "accuracy": 0.7984,
+      "f1": 0.5723,
+      "auc": 0.8422
+    }
+  },
+  "best_model": "GradientBoosting",
+  "best_metrics": {
+    "accuracy": 0.7984,
+    "f1": 0.5723,
+    "auc": 0.8422
+  },
+  "top_drivers": {
+    "tenure": 0.1738,
+    "Contract_Two year": 0.0678,
+    "InternetService_Fiber optic": 0.0516,
+    "Contract_One year": 0.0276,
+    "PaperlessBilling_Yes": 0.023,
+    "PaymentMethod_Electronic check": 0.0229,
+    "MultipleLines_Yes": 0.0179,
+    "OnlineSecurity_Yes": 0.0173,
+    "DeviceProtection_No internet service": 0.0093,
+    "Dependents_Yes": 0.0089,
+    "StreamingTV_No internet service": 0.0072,
+    "TotalCharges": 0.0071
+  },
+  "note": "逻辑回归使用 class_weight=balanced 应对类别不平衡；评估以 AUC/F1 为主，准确率仅作参考。"
+}
